@@ -1,0 +1,35 @@
+﻿/* Scoped layout styles */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* Links in content */
+a {
+  color: var(--primary);
+}
+
+.border-top {
+  border-top: 1px solid var(--border-color);
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.box-shadow {
+  box-shadow: var(--shadow-md);
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+  color: var(--text-muted);
+}

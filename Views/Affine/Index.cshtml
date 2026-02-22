@@ -1,0 +1,62 @@
+@model SecurityAlgorithmsDashboard.ViewModels.AffineViewModel
+
+@{
+    ViewData["Title"] = "Affine Cipher";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Affine Cipher</h2>
+        <p>Encryption : y = (ax+b) mod 26</p>
+        <p>Decryption : y = a^-1 (c - b) mod 26</p>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Index" method="post">
+            <div class="mb-3">
+                <label asp-for="InputText" class="form-label"></label>
+                <textarea asp-for="InputText" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="InputText" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="KeyA" class="form-label"></label>
+                    <input asp-for="KeyA" class="form-control" type="number" />
+                    <span asp-validation-for="KeyA" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="KeyB" class="form-label"></label>
+                    <input asp-for="KeyB" class="form-control" type="number" />
+                    <span asp-validation-for="KeyB" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" name="action" value="Encrypt" class="btn btn-primary">Encrypt</button>
+                <button type="submit" name="action" value="Decrypt" class="btn btn-danger">Decrypt</button>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="OutputText" class="form-label"></label>
+            <textarea asp-for="OutputText" class="form-control" rows="5" readonly></textarea>
+        </div>
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success">
+                <strong>@Model.ActionType Result:</strong> @TempData["success"]
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

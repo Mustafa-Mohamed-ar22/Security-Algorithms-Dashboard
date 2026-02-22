@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Encryptic</title>
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        /* Sidebar transition styles */
+        #sidebar-wrapper {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        #page-content-wrapper {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            transition: all 0.3s;
+        }
+
+        #wrapper.toggled #sidebar-wrapper {
+            margin-left: -250px;
+        }
+
+        #wrapper.toggled #page-content-wrapper {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        .sidebar-brand {
+            padding: 1.5rem 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-brand">
+                <i class="bi bi-shield-lock-fill me-2"></i>Encryptic
+            </div>
+            <div class="list-group list-group-flush py-2">
+                <a asp-controller="Home" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-grid-fill me-2"></i> Dashboard
+                </a>
+                                
+                <a asp-controller="Caesar" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-arrow-repeat me-2"></i> Caesar Cipher
+                </a>
+                <a asp-controller="Vernam" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-shuffle me-2"></i> Vernam Cipher
+                </a>
+                <a asp-controller="Vigenere" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-table me-2"></i> Vigenère Cipher
+                </a>
+                <a asp-controller="RailFence" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-list-stars me-2"></i> Rail Fence
+                </a>
+                <a asp-controller="Affine" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-x-diamond-fill me-2"></i> Affine Cipher
+                </a>
+                <a asp-controller="Playfair" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-grid-3x3 me-2"></i> Playfair Cipher
+                </a>
+                <a asp-controller="Hill" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-matrix me-2"></i> Hill Cipher
+                </a>
+                <a asp-controller="RowTransposition" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-arrow-left-right me-2"></i> Row Transpose
+                </a>
+                <a asp-controller="RSA" asp-action="Index" class="list-group-item list-group-item-action p-3">
+                    <i class="bi bi-key-fill me-2"></i> RSA
+                </a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-transparent px-4 py-3">
+                <div class="d-flex align-items-center w-100">
+                    <button class="btn btn-primary" id="sidebarToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    
+                    <h5 class="ms-3 mb-0 d-none d-md-block text-muted">@ViewData["Title"]</h5>
+
+                    
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 pb-5">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $("#sidebarToggle").click(function(e) {
+            e.preventDefault();
+            $("#wrapper").toggleClass("toggled");
+        });
+        
+        $(document).ready(function() {
+            var path = window.location.pathname;
+            $('.list-group-item').each(function() {
+                var href = $(this).attr('href');
+                if (path === href || (path === '/' && href === '/Home/Index')) {
+                    $(this).addClass('active');
+                }
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

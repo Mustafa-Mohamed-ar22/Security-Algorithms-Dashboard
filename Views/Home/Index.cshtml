@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold mb-3">Welcome to Encryptic</h1>
+    <p class="lead text-muted mb-5">Explore classic and modern cryptographic security algorithms with an interactive dashboard.</p>
+    <p class="lead text-muted mb-1 mt-0">Under Supervision of Dr : Galal Rabie </p>
+</div>
+
+<div class="row g-4">
+    <!-- Classical Ciphers -->
+    <div class="col-12">
+        <h5 class="text-uppercase text-muted fw-bold mb-3 ps-1">Classical Algorithms</h5>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Caesar" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3 text-primary">
+                        <i class="bi bi-arrow-repeat fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Caesar Cipher</h5>
+                </div>
+                <p class="card-text text-muted small">A substitution cipher where each letter is shifted by a fixed number.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Vernam" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3 text-primary">
+                        <i class="bi bi-shuffle fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Vernam Cipher</h5>
+                </div>
+                <p class="card-text text-muted small">An encryption technique that uses a random key of the same length as the plaintext.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Vigenere" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3 text-primary">
+                        <i class="bi bi-table fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Vigenère Cipher</h5>
+                </div>
+                <p class="card-text text-muted small">A polyalphabetic substitution cipher that uses a series of Caesar ciphers.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="RailFence" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3 text-primary">
+                        <i class="bi bi-list-stars fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Rail Fence</h5>
+                </div>
+                <p class="card-text text-muted small">A transposition cipher that writes message in a zig-zag pattern.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Affine" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3 text-primary">
+                        <i class="bi bi-x-diamond-fill fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Affine Cipher</h5>
+                </div>
+                <p class="card-text text-muted small">A type of monoalphabetic substitution cipher, where each letter is mapped.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Playfair" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3 text-primary">
+                        <i class="bi bi-grid-3x3 fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Playfair Cipher</h5>
+                </div>
+                <p class="card-text text-muted small">A manual symmetric encryption technique used to encrypt pairs of letters.</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Advanced Ciphers -->
+    <div class="col-12 mt-4">
+        <h5 class="text-uppercase text-muted fw-bold mb-3 ps-1">Advanced Algorithms</h5>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Hill" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-accent bg-opacity-10 rounded p-3 me-3 text-accent" style="color: var(--accent);">
+                        <i class="bi bi-matrix fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Hill Cipher</h5>
+                </div>
+                <p class="card-text text-muted small">A polygraphic substitution cipher based on linear algebra (matrices).</p>
+            </div>
+        </a>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="RowTransposition" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-accent bg-opacity-10 rounded p-3 me-3 text-accent" style="color: var(--accent);">
+                        <i class="bi bi-arrow-left-right fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">Row Transposition</h5>
+                </div>
+                <p class="card-text text-muted small">A transposition cipher where plaintext is written out in rows.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="RSA" asp-action="Index" class="card h-100 text-decoration-none hover-shadow">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-accent bg-opacity-10 rounded p-3 me-3 text-accent" style="color: var(--accent);">
+                        <i class="bi bi-key-fill fs-4"></i>
+                    </div>
+                    <h5 class="card-title mb-0">RSA</h5>
+                </div>
+                <p class="card-text text-muted small">A public-key cryptosystem widely used for secure data transmission.</p>
+            </div>
+        </a>
+    </div>
+</div>

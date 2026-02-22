@@ -1,0 +1,95 @@
+@model SecurityAlgorithmsDashboard.ViewModels.RsaViewModel
+
+@{
+    ViewData["Title"] = "RSA Algorithm";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>RSA Algorithm</h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-info">@ViewBag.Message</div>
+        }
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @Html.ValidationSummary()
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Index" method="post">
+            <h4>1. Generate Keys</h4>
+            <div class="mb-3">
+                <label asp-for="P" class="form-label"></label> (Prime)
+                <input asp-for="P" class="form-control" type="number" />
+                <span asp-validation-for="P"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Q" class="form-label"></label> (Prime)
+                <input asp-for="Q" class="form-control" type="number" />
+                <span asp-validation-for="Q"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="E" class="form-label"></label> GCD(e,phay) must = 1 
+                <input asp-for="E" class="form-control" />
+                <span asp-validation-for="E"></span>
+            </div>
+            <hr/>
+            
+            <h4>2. Keys</h4>
+            <div class="mb-3">
+                <label asp-for="phay" class="form-label"></label>
+                <input asp-for="phay" class="form-control"  />
+            </div>
+            <div class="mb-3">
+                 <label asp-for="N" class="form-label"></label>
+                 <input asp-for="N" class="form-control"  />
+            </div>
+           
+             <div class="mb-3">
+                 <label asp-for="D" class="form-label"></label> (Private Exponent)
+                 <input asp-for="D" class="form-control"  />
+            </div>
+
+            <hr/>
+
+            <h4>3. Operation</h4>
+             <div class="mb-3">
+                <label asp-for="InputText" class="form-label"></label>
+                <textarea asp-for="InputText" class="form-control" rows="3" placeholder="Message to Encrypt OR Cipher Integers to Decrypt"></textarea>
+            </div>
+            <div class="mb-3">
+                <button type="submit" name="action" value="Encrypt" class="btn btn-primary">Encrypt (using e, n)</button>
+                <button type="submit" name="action" value="Decrypt" class="btn btn-success">Decrypt (using d, n)</button>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-8">
+        <h4>Result</h4>
+        <textarea asp-for="OutputText" class="form-control" rows="10" readonly></textarea>
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success">
+                <strong>@Model.ActionType Result:</strong> @TempData["success"]
+            </div>
+        }
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
